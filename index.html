@@ -203,10 +203,14 @@ const GAMES=[
 {id:"scramble",ic:"🔤",t:"Word Scramble",d:"Unscramble the menu"},
 {id:"wyr",ic:"⚖️",t:"Would You Rather",d:"Pick a side"},
 {id:"talk",ic:"💬",t:"Table Talk",d:"Questions for the table",wide:true},
-{"id":"origins","ic":"🌍","t":"Food Origins","d":"Where did it begin?","isNew":true},
-{"id":"riddles","ic":"🕵️","t":"Food Riddles","d":"Solve the tasty clues","isNew":true},
-{"id":"memory","ic":"🃏","t":"Memory Match","d":"Find the matching pairs","isNew":true},
-{"id":"bingo","ic":"🎯","t":"Table Bingo","d":"Spot moments at your table","isNew":true}];
+{"id":"origins","ic":"🌍","t":"Food Origins","d":"Where did it begin?","isNew":false},
+{"id":"riddles","ic":"🕵️","t":"Food Riddles","d":"Solve the tasty clues","isNew":false},
+{"id":"memory","ic":"🃏","t":"Memory Match","d":"Find the matching pairs","isNew":false},
+{"id":"bingo","ic":"🎯","t":"Table Bingo","d":"Spot moments at your table","isNew":false},
+{"id":"winterfood","ic":"❄️","t":"Winter Food Quiz","d":"Cozy seasonal favorites","isNew":true},
+{"id":"kitchen","ic":"👨‍🍳","t":"Kitchen Challenge","d":"Think like a chef","isNew":true},
+{"id":"flavors","ic":"🍋","t":"Taste Detective","d":"Explore flavors and ingredients","isNew":true},
+{"id":"tablelogic","ic":"🧠","t":"Table Brain Teasers","d":"Solve quick table puzzles","isNew":true}];
 
 function home(){
   $('#app').innerHTML=`<h1>Polos Play</h1><p class="sub">Games for the table while you wait.</p><div class="grid">${GAMES.map(g=>`<div class="tile ${g.wide?'wide':''}" onclick="start('${g.id}')"><div class="ic">${g.ic}</div><div class="t">${esc(g.t)}${g.isNew?' <span class="new-tag">NEW</span>':''}</div><div class="d">${g.d}</div></div>`).join('')}</div>`;
@@ -254,6 +258,10 @@ function start(id){
   if(id==='riddles') quiz('Food Riddles',shuffle(FOOD_RIDDLES).slice(0,8),it=>`<p class="q">${esc(it.q)}</p>`);
   if(id==='memory') memoryMatch();
   if(id==='bingo') tableBingo();
+  if(id==='winterfood') quiz('Winter Food Quiz',shuffle(DECEMBER_QUIZZES[0]),it=>`<p class="q">${esc(it.q)}</p>`);
+  if(id==='kitchen') quiz('Kitchen Challenge',shuffle(DECEMBER_QUIZZES[1]),it=>`<p class="q">${esc(it.q)}</p>`);
+  if(id==='flavors') quiz('Taste Detective',shuffle(DECEMBER_QUIZZES[2]),it=>`<p class="q">${esc(it.q)}</p>`);
+  if(id==='tablelogic') quiz('Table Brain Teasers',shuffle(DECEMBER_QUIZZES[3]),it=>`<p class="q">${esc(it.q)}</p>`);
 }
 function cards(title,list,render,pick){
   let i=0;
@@ -389,6 +397,7 @@ function tableBingo(){
   };
   draw();
 }
+const DECEMBER_QUIZZES=[[{"q":"Which spice gives gingerbread its name?","a":"Ginger","o":["Cumin","Basil","Dill"]},{"q":"What is the main ingredient in traditional hot chocolate?","a":"Cocoa","o":["Coffee","Tea","Cinnamon"]},{"q":"Which vegetable is the main ingredient in classic butternut squash soup?","a":"Butternut squash","o":["Celery","Cucumber","Lettuce"]},{"q":"What is traditionally melted for a Swiss cheese fondue?","a":"Cheese","o":["Rice","Bread","Potatoes"]},{"q":"Which fruit is commonly studded with cloves for a fragrant winter decoration?","a":"Orange","o":["Banana","Watermelon","Grape"]},{"q":"What makes a shepherd's pie topping?","a":"Mashed potatoes","o":["Puff pastry","Rice","Pasta"]},{"q":"Which drink is traditionally made with apples and served warm with spices?","a":"Apple cider","o":["Lemonade","Iced tea","Tomato juice"]},{"q":"Which nut is traditionally roasted and sold warm in winter?","a":"Chestnut","o":["Peanut","Pistachio","Cashew"]}],[{"q":"What does a whisk help you do?","a":"Beat and mix ingredients","o":["Peel potatoes","Slice bread","Drain pasta"]},{"q":"What does al dente mean for pasta?","a":"Firm to the bite","o":["Completely soft","Frozen","Uncooked and dry"]},{"q":"Which tool drains water from cooked pasta?","a":"Colander","o":["Rolling pin","Spatula","Ladle"]},{"q":"What does zest refer to on a lemon?","a":"Outer colored peel","o":["Seeds","Juice","White center"]},{"q":"Which cooking method uses steam?","a":"Steaming","o":["Grilling","Roasting","Deep frying"]},{"q":"What does kneading help develop in wheat bread dough?","a":"Gluten structure","o":["Ice crystals","Fruit juice","Caramel"]},{"q":"What is a roux typically made from?","a":"Flour and fat","o":["Sugar and water","Eggs and milk","Rice and salt"]},{"q":"Which tool is best for measuring the internal temperature of food?","a":"Food thermometer","o":["Kitchen timer","Measuring cup","Kitchen scale"]}],[{"q":"Which of these is usually sour?","a":"Lemon","o":["Vanilla","Butter","Rice"]},{"q":"Which ingredient gives many dishes a smoky flavor?","a":"Smoked paprika","o":["Powdered sugar","Fresh mint","Cornstarch"]},{"q":"Which herb is a classic ingredient in pesto?","a":"Basil","o":["Dill","Sage","Rosemary"]},{"q":"Which ingredient is known for umami flavor?","a":"Parmesan","o":["Granulated sugar","Distilled water","Plain gelatin"]},{"q":"Which spice is commonly used to make mustard yellow?","a":"Turmeric","o":["Nutmeg","Cloves","Cardamom"]},{"q":"Which ingredient is commonly used to add acidity to salad dressing?","a":"Vinegar","o":["Flour","Butter","Salt"]},{"q":"Which of these is naturally sweet when ripe?","a":"Mango","o":["Celery","Radish","Garlic"]},{"q":"Which herb is commonly paired with mint in a tabbouleh salad?","a":"Parsley","o":["Rosemary","Sage","Bay leaf"]}],[{"q":"Four guests each order two appetizers. How many appetizers arrive?","a":"8","o":["6","10","12"]},{"q":"A pizza has eight slices. Three are eaten. How many remain?","a":"5","o":["3","4","6"]},{"q":"Three tables seat four guests each. How many seats are there?","a":"12","o":["7","9","16"]},{"q":"A server brings six glasses on each of two trays. How many glasses?","a":"12","o":["8","10","14"]},{"q":"You split 15 fries equally among three friends. How many each?","a":"5","o":["3","4","6"]},{"q":"A meal takes 20 minutes and dessert takes 10 more. Total time?","a":"30 minutes","o":["20 minutes","25 minutes","40 minutes"]},{"q":"Two burgers cost $12 each before tax. What is their combined price?","a":"$24","o":["$12","$20","$26"]},{"q":"There are nine cookies. You give away four and receive two more. How many now?","a":"7","o":["5","6","11"]}]];
 home();
 </script>
 </body>
