@@ -83,6 +83,20 @@ footer .f{font:400 10px 'Josefin Sans',sans-serif;letter-spacing:.3em;color:var(
 .bingo-cell:disabled{cursor:default}
 @media(max-width:360px){.bingo-cell{min-height:82px;font-size:12px}.mem-tile{min-height:56px}}
 </style>
+<style>
+
+/* Keyboard focus: a two-tone indicator remains visible on light and dark surfaces. */
+:where(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid #111 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 3px #fff !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -280,7 +294,7 @@ function scramble(){
     if(i>=words.length){$('#app').innerHTML=shell('Word Scramble',`<div class="panel"><div class="big">${score}/${words.length}</div><p class="res">${score===words.length?'Perfect. Wordsmith of the table.':'Nice work.'}</p><button class="btn" onclick="start('scramble')">Play again</button><button class="btn ghost" onclick="home()">More games</button></div>`);return}
     const w=words[i];let tries=0;
     $('#app').innerHTML=shell('Word Scramble',`<div class="bar"><i style="width:${i/words.length*100}%"></i></div><div class="panel"><p class="q" style="text-align:center">Unscramble this menu word</p><div class="scr">${mix(w)}</div>
-      <input class="ans" id="ans" autocomplete="off" autocapitalize="characters" placeholder="Your answer"><div class="hint" id="h"></div><button class="btn" id="go">Check</button><button class="btn ghost" id="sk">Skip</button></div>`,`${i+1} / ${words.length}`);
+      <input class="ans" id="ans" aria-label="Your answer" autocomplete="off" autocapitalize="characters" placeholder="Your answer"><div class="hint" id="h"></div><button class="btn" id="go">Check</button><button class="btn ghost" id="sk">Skip</button></div>`,`${i+1} / ${words.length}`);
     const check=()=>{const v=$('#ans').value.trim().toUpperCase();
       if(v===w){score++;$('#h').textContent='Correct!';setTimeout(()=>{i++;step()},700)}
       else{tries++;$('#h').textContent=tries>=2?`Hint: it starts with “${w[0]}” and ends with “${w[w.length-1]}”`:'Not quite. Try again.'}};
@@ -364,7 +378,7 @@ function memoryMatch(){
       return `<button class="mem-tile ${showing?'up':''}" data-i="${i}" aria-label="${showing?c.icon:'Hidden food card'}" ${matched.has(c.id)?'disabled':''}>${showing?c.icon:'?'}</button>`;
     }).join('');
     const finished=matched.size===icons.length;
-    $('#app').innerHTML=shell('Memory Match',`<div class="panel"><p class="sub">Match all six food pairs.</p><p class="game-status">${matched.size} / 6 pairs · ${moves} turns</p><div class="memory-grid">${tiles}</div>${finished?`<p class="xmsg" role="status">You matched every pair in ${moves} turns!</p><button class="btn" onclick="start('memory')">Play again</button>`:''}<button class="btn ghost" onclick="home()">More games</button></div>`);
+    $('#app').innerHTML=shell('Memory Match',`<div class="panel"><p class="sub">Match all six food pairs.</p><p class="game-status" role="status" aria-live="polite">${matched.size} / 6 pairs · ${moves} turns</p><div class="memory-grid">${tiles}</div>${finished?`<p class="xmsg" role="status">You matched every pair in ${moves} turns!</p><button class="btn" onclick="start('memory')">Play again</button>`:''}<button class="btn ghost" onclick="home()">More games</button></div>`);
     document.querySelectorAll('.mem-tile').forEach(b=>b.onclick=()=>{
       const i=Number(b.dataset.i);
       if(locked||matched.has(deck[i].id)||flipped.includes(i)||flipped.length===2)return;
